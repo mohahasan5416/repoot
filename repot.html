@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Employee Count Chart</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    padding:40px;
+}
+
+.container{
+    width:1180px;
+    margin:auto;
+}
+
+.title{
+    font-size:42px;
+    font-weight:700;
+    color:#222;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#fff;
+    border:1px solid #ddd;
+    border-radius:12px;
+    padding:30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+}
+
+/* LEFT SIDE */
+
+.left{
+    width:62%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    padding-top:20px;
+}
+
+.pie-chart{
+    width:520px;
+    height:520px;
+    border-radius:50%;
+    background:
+    conic-gradient(
+        #4d7de0 0% 15.2%,
+        #f7a623 15.2% 33.4%,
+        #e16464 33.4% 45.5%,
+        #7fc7c9 45.5% 54.6%,
+        #5cb85c 54.6% 78.8%,
+        #b985c6 78.8% 100%
+    );
+    position:relative;
+}
+
+/* LABELS */
+
+.label{
+    position:absolute;
+    font-size:18px;
+    color:#111;
+    font-weight:500;
+}
+
+.marketing{ top:40px; right:130px; }
+.sales{ top:210px; right:40px; }
+.finance{ bottom:140px; right:90px; }
+.hr{ bottom:30px; left:180px; }
+.it{ top:300px; left:40px; }
+.operations{ top:90px; left:20px; }
+
+.percent{
+    position:absolute;
+    color:#fff;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.p1{ top:120px; right:180px; }
+.p2{ top:220px; right:120px; }
+.p3{ bottom:170px; right:170px; }
+.p4{ bottom:120px; left:240px; }
+.p5{ top:280px; left:150px; }
+.p6{ top:150px; left:160px; }
+
+/* RIGHT SIDE */
+
+.right{
+    width:32%;
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+}
+
+.filter-box{
+    display:flex;
+    gap:15px;
+    align-items:flex-start;
+}
+
+select{
+    width:220px;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:18px;
+    outline:none;
+}
+
+button{
+    background:#4d7de0;
+    color:#fff;
+    border:none;
+    padding:14px 28px;
+    border-radius:10px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.legend{
+    border:1px solid #ddd;
+    border-radius:12px;
+    padding:25px;
+    width:230px;
+}
+
+.legend h3{
+    margin-bottom:20px;
+    color:#333;
+}
+
+.legend-item{
+    display:flex;
+    align-items:center;
+    margin-bottom:15px;
+    font-size:18px;
+    color:#333;
+}
+
+.color{
+    width:18px;
+    height:18px;
+    border-radius:4px;
+    margin-right:12px;
+}
+
+.blue{ background:#4d7de0; }
+.orange{ background:#f7a623; }
+.red{ background:#e16464; }
+.cyan{ background:#7fc7c9; }
+.green{ background:#5cb85c; }
+.purple{ background:#b985c6; }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="title">
+        Report financial statement
+    </div>
+
+    <div class="card">
+
+        <!-- LEFT -->
+        <div class="left">
+
+            <div class="pie-chart"></div>
+
+            <div class="label marketing">Marketing</div>
+            <div class="label sales">Sales</div>
+            <div class="label finance">Finance</div>
+            <div class="label hr">Human Resources</div>
+            <div class="label it">IT</div>
+            <div class="label operations">Operations</div>
+
+            <div class="percent p1">15.2%</div>
+            <div class="percent p2">18.2%</div>
+            <div class="percent p3">12.1%</div>
+            <div class="percent p4">9.1%</div>
+            <div class="percent p5">24.2%</div>
+            <div class="percent p6">21.2%</div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right">
+
+            <div class="filter-box">
+                <select>
+                    <option>All</option>
+                    <option selected>Daily</option>
+                    <option>Weekly</option>
+                    <option>Monthly</option>
+                    <option>Year</option>
+                </select>
+
+                <button>Filter By</button>
+            </div>
+
+            <div class="legend">
+                <h3>Departments</h3>
+
+                <div class="legend-item">
+                    <div class="color blue"></div>
+                    Marketing
+                </div>
+
+                <div class="legend-item">
+                    <div class="color orange"></div>
+                    Sales
+                </div>
+
+                <div class="legend-item">
+                    <div class="color red"></div>
+                    Finance
+                </div>
+
+                <div class="legend-item">
+                    <div class="color cyan"></div>
+                    Human Resources
+                </div>
+
+                <div class="legend-item">
+                    <div class="color green"></div>
+                    IT
+                </div>
+
+                <div class="legend-item">
+                    <div class="color purple"></div>
+                    Operations
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
